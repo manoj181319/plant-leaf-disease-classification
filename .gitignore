@@ -23,6 +23,12 @@ artifacts/
 local.properties
 
 # Android and IDE output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+.metadata
 .gradle/
 build/
 **/build/
