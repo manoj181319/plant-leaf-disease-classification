@@ -1,0 +1,8 @@
+# Install with Python 3.12 inside a project virtual environment.
+# Pin exact tested versions in a lock file after the first successful setup.
+tensorflow
+datasets
+Pillow
+scikit-learn
+matplotlib
+pandas

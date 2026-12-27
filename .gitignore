@@ -1,0 +1,35 @@
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data, trained models, and experiment outputs
+data/
+datasets/
+models/
+checkpoints/
+runs/
+artifacts/
+*.keras
+*.h5
+*.tflite
+
+# Local secrets and machine settings
+.env
+.env.*
+!.env.example
+local.properties
+
+# Android and IDE output
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+.cxx/
+
+# OS files
+.DS_Store
+Thumbs.db
