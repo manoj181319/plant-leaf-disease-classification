@@ -22,6 +22,14 @@ artifacts/
 !.env.example
 local.properties
 
+# Local research, planning, and course material
+/Rubrics/
+/Papers/
+/Literature_Review_and_Research_Gaps.md
+/PROJECT_PLAN.md
+/Project_Overview.md
+/docs/
+
 # Android and IDE output
 .dart_tool/
 .flutter-plugins

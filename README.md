@@ -21,5 +21,3 @@ Selected location -> weather service/cache -> timestamped weather panel
 The crop selection is deterministic model routing, not a learned mixture-of-experts router. Loading one model at a time aims to limit active inference memory; storing multiple models may increase the app's total size. Both memory and package size will be measured.
 
 Training uses the original [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset), starting with its color tomato subset. Each supported crop has its own documented labels, evaluation, exported model, and information cards. Benchmark results and any independently collected phone-photo results will be reported separately.
-
-See the [project overview](Project_Overview.md), [build plan](PROJECT_PLAN.md), [dataset analysis](docs/PLANTVILLAGE_ANALYSIS.md), and [setup guide](docs/SETUP.md) for the detailed design and development instructions.
