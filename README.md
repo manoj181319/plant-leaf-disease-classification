@@ -1,17 +1,25 @@
-# Offline tomato leaf disease support app
+# PLANT LEAF DISEASE CLASSIFICATION USING PRETRAINED DEEP FEATURES
 
-Student project to train and evaluate a compact PlantVillage tomato classifier and run it offline in a Flutter Android prototype. The app will show cautious results, reviewed condition information, and a separate timestamped weather panel.
+An offline Flutter app for classifying supported plant leaf conditions with compact, crop-specific image models trained using pretrained visual features. The user selects a plant, takes or chooses a leaf photo, and the app loads that plant's model for on-device inference. Tomato is the first crop to be implemented and evaluated; the same model interface and training pipeline will support additional PlantVillage crops.
 
-This repository currently contains planning and research material. No trained model or app is claimed yet.
+The app checks basic photo quality and can return an uncertain result instead of a firm label. It also provides reviewed, source-linked information for supported conditions. A separate weather panel displays location-based observations, their source and update time, and an explained crop-condition check when a connection is available. Weather is not an input to the image classifier.
 
-- [Project overview](Project_Overview.md)
-- [Build plan](PROJECT_PLAN.md)
-- [PlantVillage crop and tomato analysis](docs/PLANTVILLAGE_ANALYSIS.md)
-- [PC and software setup](docs/SETUP.md)
-- [Literature review](Literature_Review_and_Research_Gaps.md)
+## Design
 
-Dataset source: [original PlantVillage repository](https://github.com/spMohanty/PlantVillage-Dataset) and its [maintainer's Hugging Face distribution](https://huggingface.co/datasets/mohanty/PlantVillage). We intend to use the `color` configuration and record its revision and per-class counts before training. Raw images and generated model files are excluded from Git.
+```text
+Selected crop + photo
+       |
+       v
+Photo checks -> crop-to-model registry -> load selected model only
+                                      -> image preprocessing -> prediction
+                                                               |
+                                      uncertainty check -> result + disease card
 
-## Next milestone
+Selected location -> weather service/cache -> timestamped weather panel
+```
 
-Set up Python 3.12 and Android Studio, audit the tomato images and group-aware splits, then run a first baseline training experiment. See the build plan for acceptance criteria.
+The crop selection is deterministic model routing, not a learned mixture-of-experts router. Loading one model at a time aims to limit active inference memory; storing multiple models may increase the app's total size. Both memory and package size will be measured.
+
+Training uses the original [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset), starting with its color tomato subset. Each supported crop has its own documented labels, evaluation, exported model, and information cards. Benchmark results and any independently collected phone-photo results will be reported separately.
+
+See the [project overview](Project_Overview.md), [build plan](PROJECT_PLAN.md), [dataset analysis](docs/PLANTVILLAGE_ANALYSIS.md), and [setup guide](docs/SETUP.md) for the detailed design and development instructions.
