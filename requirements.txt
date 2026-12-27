@@ -2,6 +2,7 @@
 # Pin exact tested versions in a lock file after the first successful setup.
 tensorflow
 datasets
+huggingface_hub
 Pillow
 scikit-learn
 matplotlib
