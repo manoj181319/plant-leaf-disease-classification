@@ -48,3 +48,5 @@ The baseline freezes an ImageNet-pretrained MobileNetV2 feature extractor and tr
 To continue the saved full baseline for three additional epochs, run `.\.venv\Scripts\python.exe ml/continue_tomato.py --epochs 3` from the repository root. This saves a separate checkpoint and history under `artifacts/tomato_continued/`; compare its validation loss with the original run before selecting a model.
 
 Once a checkpoint has been selected using validation data, run `.\.venv\Scripts\python.exe ml/evaluate_tomato.py` for the held-out PlantVillage tomato test split. The script writes overall and per-class metrics, predictions, and a confusion matrix to ignored `artifacts/tomato_test_evaluation/`. Test results are for benchmark images and do not establish field-photo performance.
+
+Run `.\.venv\Scripts\python.exe ml/export_tomato.py` to convert the selected checkpoint to float32 TensorFlow Lite and compare its outputs with Keras on validation images. The local `artifacts/tomato_mobile/` folder receives the `.tflite` model, ordered labels, and input/output instructions. These files stay out of Git until a mobile asset packaging decision is made.
