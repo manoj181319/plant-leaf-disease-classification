@@ -32,3 +32,15 @@ From the repository root, use the project Python environment to download the pin
 ```
 
 The audit checks archive membership against the maintainer's color train/test lists, counts all color classes, and writes a tomato manifest with a leaf-group-aware validation split. Its report, manifest, and any excluded train/test overlaps are saved under `data/plantvillage/audit/`. Dataset files and generated audit outputs are kept out of Git.
+
+## First tomato baseline
+
+Extract the audited tomato images and run a small pipeline check before full training:
+
+```powershell
+.\.venv\Scripts\python.exe ml/prepare_tomato.py
+.\.venv\Scripts\python.exe ml/train_tomato.py --epochs 1 --limit-per-split 64
+.\.venv\Scripts\python.exe ml/train_tomato.py --epochs 5
+```
+
+The baseline freezes an ImageNet-pretrained MobileNetV2 feature extractor and trains a ten-class classification head. It uses the manifest's training and validation rows only; the test rows are reserved for final evaluation. Smoke-test and baseline artifacts are written under ignored `artifacts/`.
