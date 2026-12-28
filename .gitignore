@@ -9,12 +9,14 @@ __pycache__/
 data/
 datasets/
 models/
+!/app/assets/models/
 checkpoints/
 runs/
 artifacts/
 *.keras
 *.h5
 *.tflite
+!/app/assets/models/tomato_float32.tflite
 
 # Local secrets and machine settings
 .env
