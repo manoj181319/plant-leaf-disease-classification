@@ -44,3 +44,5 @@ Extract the audited tomato images and run a small pipeline check before full tra
 ```
 
 The baseline freezes an ImageNet-pretrained MobileNetV2 feature extractor and trains a ten-class classification head. It uses the manifest's training and validation rows only; the test rows are reserved for final evaluation. Smoke-test and baseline artifacts are written under ignored `artifacts/`.
+
+To continue the saved full baseline for three additional epochs, run `.\.venv\Scripts\python.exe ml/continue_tomato.py --epochs 3` from the repository root. This saves a separate checkpoint and history under `artifacts/tomato_continued/`; compare its validation loss with the original run before selecting a model.
