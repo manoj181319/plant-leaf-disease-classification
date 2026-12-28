@@ -14,7 +14,9 @@ class PlantLeafApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Plant Leaf Classification',
-    theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.green)),
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+    ),
     home: const ClassifierScreen(),
   );
 }
@@ -83,47 +85,84 @@ class _ClassifierScreenState extends State<ClassifierScreen> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text('Select a plant', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const Text(
+            'Select a plant',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
           DropdownButton<CropModule>(
             value: _crop,
             isExpanded: true,
-            items: [for (final crop in cropModules) DropdownMenuItem(value: crop, child: Text(crop.name))],
-            onChanged: _busy ? null : (crop) { if (crop != null) _selectCrop(crop); },
+            items: [
+              for (final crop in cropModules)
+                DropdownMenuItem(value: crop, child: Text(crop.name)),
+            ],
+            onChanged: _busy
+                ? null
+                : (crop) {
+                    if (crop != null) _selectCrop(crop);
+                  },
           ),
-          const Text('Tomato is the first supported plant. More crop modules can be added to the registry.'),
+          const Text(
+            'Tomato is the first supported plant. More crop modules can be added to the registry.',
+          ),
           const SizedBox(height: 20),
           Wrap(
             spacing: 12,
             children: [
               FilledButton.icon(
-                onPressed: _busy ? null : () => _choosePhoto(ImageSource.camera),
+                onPressed: _busy
+                    ? null
+                    : () => _choosePhoto(ImageSource.camera),
                 icon: const Icon(Icons.camera_alt),
                 label: const Text('Take photo'),
               ),
               OutlinedButton.icon(
-                onPressed: _busy ? null : () => _choosePhoto(ImageSource.gallery),
+                onPressed: _busy
+                    ? null
+                    : () => _choosePhoto(ImageSource.gallery),
                 icon: const Icon(Icons.photo_library),
                 label: const Text('Choose photo'),
               ),
             ],
           ),
-          if (_busy) const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
+          if (_busy)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: LinearProgressIndicator(),
+            ),
           if (_photo != null) ...[
             const SizedBox(height: 20),
             Image.file(File(_photo!.path), height: 240, fit: BoxFit.contain),
           ],
           if (_error != null) ...[
             const SizedBox(height: 16),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ],
-          if (prediction != null) ...[
+          if (prediction?.message != null) ...[
             const SizedBox(height: 20),
-            Text(prediction.label.replaceAll('Tomato___', '').replaceAll('_', ' '),
-                style: Theme.of(context).textTheme.headlineSmall),
-            Text('Model score: ${(prediction.score * 100).toStringAsFixed(1)}%'),
+            Text(
+              'No supported result',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text(prediction!.message!),
+          ],
+          if (prediction?.label != null) ...[
+            const SizedBox(height: 20),
+            Text(
+              'Possible: ${prediction!.label!.replaceAll('Tomato___', '').replaceAll('_', ' ')}',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text(
+              'Model score: ${(prediction.score! * 100).toStringAsFixed(1)}%',
+            ),
             Text('Model inference: ${prediction.inferenceMilliseconds} ms'),
             const SizedBox(height: 8),
-            const Text('This is a prototype result for supported tomato classes. A high score does not confirm a diagnosis.'),
+            const Text(
+              'This is a possible match among supported tomato conditions, not a confirmed diagnosis. Unfamiliar images can still pass the checks.',
+            ),
           ],
         ],
       ),

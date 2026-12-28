@@ -16,7 +16,7 @@ artifacts/
 *.keras
 *.h5
 *.tflite
-!/app/assets/models/tomato_float32.tflite
+!/app/assets/models/tomato_guarded.tflite
 
 # Local secrets and machine settings
 .env

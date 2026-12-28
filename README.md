@@ -2,7 +2,7 @@
 
 An offline Flutter app for classifying supported plant leaf conditions with compact, crop-specific image models trained using pretrained visual features. The user selects a plant, takes or chooses a leaf photo, and the app loads that plant's model for on-device inference. Tomato is the first crop to be implemented and evaluated; the same model interface and training pipeline will support additional PlantVillage crops.
 
-The planned app flow includes basic photo-quality checks, an uncertain result path, and reviewed, source-linked information for supported conditions. A separate weather panel will display location-based observations, their source and update time, and an explained crop-condition check when a connection is available. Weather is not an input to the image classifier.
+The app includes a basic detail check and a crop eligibility gate so it can return no supported result for some unsuitable images. Reviewed, source-linked information for supported conditions is planned. A separate weather panel will display location-based observations, their source and update time, and an explained crop-condition check when a connection is available. Weather is not an input to the image classifier.
 
 ## Design
 
@@ -49,8 +49,10 @@ To continue the saved full baseline for three additional epochs, run `.\.venv\Sc
 
 Once a checkpoint has been selected using validation data, run `.\.venv\Scripts\python.exe ml/evaluate_tomato.py` for the held-out PlantVillage tomato test split. The script writes overall and per-class metrics, predictions, and a confusion matrix to ignored `artifacts/tomato_test_evaluation/`. Test results are for benchmark images and do not establish field-photo performance.
 
-Run `.\.venv\Scripts\python.exe ml/export_tomato.py` to convert the selected checkpoint to float32 TensorFlow Lite and compare its outputs with Keras on validation images. The local `artifacts/tomato_mobile/` folder receives the `.tflite` model, ordered labels, and input/output instructions. The selected model and labels are bundled into the Flutter app as assets.
+Run `.\.venv\Scripts\python.exe ml/export_tomato.py` to convert the selected checkpoint to float32 TensorFlow Lite and compare its outputs with Keras on validation images. The local `artifacts/tomato_mobile/` folder receives the original classifier export. The app uses a two-output export built by `ml/export_tomato_guarded.py` so its ten class scores and feature vector are available in one inference call.
+
+Run `.\.venv\Scripts\python.exe ml/probe_rejection.py` to fit the crop eligibility gate using tomato training images and other PlantVillage crop training images, calibrating its threshold on tomato validation images. The current bundled gate also uses one locally supplied non-leaf flower photo as a hard negative, passed with `--hard-negative <local-image-path>`; that private photo is not in Git. The script writes its report and gate to ignored `artifacts/rejection_probe/`. `ml/export_tomato_guarded.py` writes the guarded model, labels, gate, and parity report under ignored `artifacts/tomato_guarded/`. The resulting model, labels, and gate are bundled into `app/assets/models/`.
 
 ## Flutter app
 
-The Android app is in `app/`. It bundles the selected tomato LiteRT model and its ordered labels, accepts a camera or gallery photo, and runs the selected crop module offline. `app/lib/crop_module.dart` defines the crop registry, so further supported crops can bring their own model and labels. Run `flutter pub get` and `flutter run` from `app/` with an Android phone connected; see `app/README.md` for the current app interface and model input contract.
+The Android app is in `app/`. It bundles the selected tomato LiteRT model, ordered labels, and eligibility gate; accepts a camera or gallery photo; and runs the selected crop module offline. `app/lib/crop_module.dart` defines the crop registry, so further supported crops can bring their own model, labels, and gate. Run `flutter pub get` and `flutter run` from `app/` with an Android phone connected; see `app/README.md` for the current app interface and model input contract.
